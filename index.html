@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Documentación del Bot de WhatsApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --bg:#f9f9f9;
+            --txt:#333;
+            --accent:#0066ff;
+            --card:#fff;
+            --border:#ddd;
+        }
+        body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);}
+        header{background:var(--accent);color:#fff;padding:1rem;text-align:center;}
+        main{max-width:800px;margin:auto;padding:1rem;}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-top:1rem;}
+        table{width:100%;border-collapse:collapse;margin-top:.5rem;}
+        th,td{padding:.5rem;border:1px solid var(--border);text-align:left;}
+        th{background:#eaeaea;}
+        button{background:var(--accent);color:#fff;padding:.6rem 1.2rem;border:none;border-radius:4px;cursor:pointer;}
+        button:hover{opacity:.9;}
+        .hidden{display:none;}
+        .center{display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+    </style>
+</head>
+<body>
+<header>
+    <h1>Bot de WhatsApp – Manual de comandos</h1>
+</header>
+
+<main>
+    <!-- Verificación legal -->
+    <section class="card" id="legal-section">
+        <h2>⚖️ Verificación legal</h2>
+        <p>Antes de usar este bot debes confirmar que cumples con la legislación local y con los <strong>Términos de Servicio de WhatsApp</strong>. El incumplimiento puede resultar en la suspensión de la cuenta.</p>
+        <div class="center">
+            <label>
+                <input type="checkbox" id="agree">
+                He leído y acepto los términos legales.
+            </label>
+            <button id="continueBtn" disabled>Continuar</button>
+        </div>
+    </section>
+
+    <!-- Tabla de comandos (oculta al inicio) -->
+    <section class="card hidden" id="commands-section">
+        <h2>📜 Lista de comandos</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Comando</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>abrir</td>
+                    <td>Inicia la sesión del bot.</td>
+                    <td>abrir</td>
+                </tr>
+                <tr>
+                    <td>close</td>
+                    <td>Detiene el bot.</td>
+                    <td>close</td>
+                </tr>
+                <tr>
+                    <td>setprefix &lt;prefijo&gt;</td>
+                    <td>Define un nuevo prefijo para los comandos.</td>
+                    <td>setprefix !</td>
+                </tr>
+                <tr>
+                    <td>sinprefix</td>
+                    <td>Desactiva el uso de prefijo.</td>
+                    <td>sinprefix</td>
+                </tr>
+                <tr>
+                    <td>antilink on / off</td>
+                    <td>Activa o desactiva la detección de enlaces no autorizados.</td>
+                    <td>antilink on</td>
+                </tr>
+                <tr>
+                    <td>play &lt;url&gt;</td>
+                    <td>Reproduce audio/video de la URL indicada.</td>
+                    <td>play https://youtu.be/xyz</td>
+                </tr>
+                <tr>
+                    <td>play2 &lt;url&gt;</td>
+                    <td>Versión alternativa de *play* (p. ej. con prioridad alta).</td>
+                    <td>play2 https://youtu.be/abc</td>
+                </tr>
+                <tr>
+                    <td>owner</td>
+                    <td>Muestra al propietario del bot.</td>
+                    <td>owner</td>
+                </tr>
+                <tr>
+                    <td>self on / off</td>
+                    <td>Activa o desactiva los comandos de auto‑moderación.</td>
+                    <td>self on</td>
+                </tr>
+                <tr>
+                    <td>update</td>
+                    <td>Actualiza el bot a la última versión disponible.</td>
+                    <td>update</td>
+                </tr>
+                <tr>
+                    <td>link</td>
+                    <td>Proporciona el enlace de invitación al grupo gestionado.</td>
+                    <td>link</td>
+                </tr>
+                <tr>
+                    <td>Kick &lt;@usuario&gt;</td>
+                    <td>Expulsa a un usuario del grupo.</td>
+                    <td>Kick @juan</td>
+                </tr>
+                <tr>
+                    <td>delete &lt;N°&gt;</td>
+                    <td>Elimina los últimos N mensajes del bot.</td>
+                    <td>delete 5</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<script>
+    const agreeChk = document.getElementById('agree');
+    const continueBtn = document.getElementById('continueBtn');
+    const legalSec = document.getElementById('legal-section');
+    const cmdsSec = document.getElementById('commands-section');
+
+    // Habilitar botón solo si está marcado
+    agreeChk.addEventListener('change', () => {
+        continueBtn.disabled = !agreeChk.checked;
+    });
+
+    // Al hacer click, ocultar la sección legal y mostrar los comandos
+    continueBtn.addEventListener('click', () => {
+        legalSec.classList.add('hidden');
+        cmdsSec.classList.remove('hidden');
+    });
+</script>
+</body>
+</html>
